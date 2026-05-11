@@ -3,7 +3,7 @@
     <parent>
         <groupId>io.swagger.parser.v3</groupId>
         <artifactId>swagger-parser-project</artifactId>
-        <version>2.1.42-SNAPSHOT</version>
+        <version>jackson-3-SNAPSHOT</version>
         <relativePath>../..</relativePath>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -13,8 +13,8 @@
     <description>swagger-parser-core</description>
     <dependencies>
         <dependency>
-            <groupId>io.swagger.core.v3</groupId>
-            <artifactId>swagger-models</artifactId>
+            <groupId>com.github.WilliamAGH.swagger-core</groupId>
+            <artifactId>swagger-models-jakarta</artifactId>
             <version>${swagger-core-version}</version>
         </dependency>
     </dependencies>

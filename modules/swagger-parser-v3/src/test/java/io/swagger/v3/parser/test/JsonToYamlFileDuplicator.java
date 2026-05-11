@@ -1,13 +1,14 @@
 package io.swagger.v3.parser.test;
 
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import io.swagger.v3.core.util.Yaml;
 import io.swagger.v3.parser.util.DeserializationUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.core.JacksonException;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -54,7 +55,7 @@ public class JsonToYamlFileDuplicator {
             FileUtils.forceMkdir(outputFile.getParent().toFile());
             FileUtils.write(file, yamlOutput);
 
-        } catch (IOException e) {
+        } catch (JacksonException | IOException e) {
             throw new RuntimeException("Could not process file " + next, e);
         }
 

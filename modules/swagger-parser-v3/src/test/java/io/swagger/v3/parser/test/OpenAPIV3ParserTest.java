@@ -1,8 +1,8 @@
 package io.swagger.v3.parser.test;
 
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 import io.swagger.v3.core.util.Json;
 import io.swagger.v3.core.util.Yaml;
 import io.swagger.v3.oas.models.*;
@@ -1179,7 +1179,7 @@ public class OpenAPIV3ParserTest {
 
         Map<String, Example> examples = content.get("application/json").getExamples();
         Assert.assertEquals(examples.size(), 3);
-        Assert.assertEquals(((ObjectNode) examples.get("plain").getValue()).get("test").asText(), "plain");
+        Assert.assertEquals(((ObjectNode) examples.get("plain").getValue()).get("test").asString(), "plain");
         Assert.assertEquals(examples.get("local").get$ref(), "#/components/examples/LocalRef");
         Assert.assertEquals(examples.get("external").get$ref(), "#/components/examples/ExternalRef");
     }
@@ -1196,7 +1196,7 @@ public class OpenAPIV3ParserTest {
 
         Map<String, Example> examples = content.get("application/json").getExamples();
         Assert.assertEquals(examples.size(), 3);
-        Assert.assertEquals(((ObjectNode) examples.get("plain").getValue()).get("test").asText(), "plain");
+        Assert.assertEquals(((ObjectNode) examples.get("plain").getValue()).get("test").asString(), "plain");
         Assert.assertEquals(examples.get("local").get$ref(), "#/components/examples/LocalRef");
         Assert.assertEquals(examples.get("external").get$ref(), "#/components/examples/ExternalRef");
 

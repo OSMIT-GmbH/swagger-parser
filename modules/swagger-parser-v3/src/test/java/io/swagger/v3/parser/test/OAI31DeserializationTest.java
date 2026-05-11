@@ -1,9 +1,10 @@
 package io.swagger.v3.parser.test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.NullNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.NullNode;
+import tools.jackson.databind.node.ObjectNode;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
@@ -69,7 +70,7 @@ public class OAI31DeserializationTest {
 
         assertTrue(result.getMessages().size() == 0);
         assertEquals(openAPI.getComponents().getSchemas().get("ConstValidation").getConst(), 2);
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = new JsonMapper();
         ObjectNode objNode = mapper.createObjectNode();
         objNode.put("foo", "bar");
         objNode.put("baz", "bax");

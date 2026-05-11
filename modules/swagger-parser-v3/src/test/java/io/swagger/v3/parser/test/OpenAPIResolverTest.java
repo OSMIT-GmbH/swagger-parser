@@ -1,9 +1,8 @@
 package io.swagger.v3.parser.test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.dataformat.yaml.YAMLMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
@@ -47,6 +46,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import tools.jackson.core.JacksonException;
 
 import java.io.File;
 import java.io.IOException;
@@ -208,7 +208,7 @@ public class OpenAPIResolverTest {
 
     @Test
     public void componentsResolver31() throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
 
         String pathFile = FileUtils.readFileToString(new File("src/test/resources/oas31.yaml.template"));
         pathFile = pathFile.replace("${dynamicPort}", String.valueOf(this.serverPort));
@@ -374,7 +374,7 @@ public class OpenAPIResolverTest {
 
     @Test
     public void componentsResolver() throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
 
         String pathFile = FileUtils.readFileToString(new File("src/test/resources/oas3.yaml.template"));
         pathFile = pathFile.replace("${dynamicPort}", String.valueOf(this.serverPort));
@@ -519,7 +519,7 @@ public class OpenAPIResolverTest {
 
     @Test
     public void pathsResolver() throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
 
         String pathFile = FileUtils.readFileToString(new File("src/test/resources/oas3.yaml.template"));
         pathFile = pathFile.replace("${dynamicPort}", String.valueOf(this.serverPort));
@@ -1041,7 +1041,7 @@ public class OpenAPIResolverTest {
     }
 
     @Test
-    public void allOfExampleGeneration() throws JsonProcessingException {
+    public void allOfExampleGeneration() throws JacksonException {
         ParseOptions options = new ParseOptions();
         options.setResolve(true);
         options.setResolveFully(true);

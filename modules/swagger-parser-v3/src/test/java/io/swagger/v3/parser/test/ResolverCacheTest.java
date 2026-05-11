@@ -1,7 +1,7 @@
 package io.swagger.v3.parser.test;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.PathItem;
@@ -21,6 +21,7 @@ import mockit.Injectable;
 import mockit.Mocked;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+import tools.jackson.core.JacksonException;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -58,7 +59,7 @@ public class ResolverCacheTest {
     }
 
     @Test
-    public void testMock() throws JsonProcessingException {
+    public void testMock() throws JacksonException {
 
         final RefFormat format = RefFormat.URL;
         final String ref = "http://my.company.com/path/to/file.json";
@@ -75,7 +76,7 @@ public class ResolverCacheTest {
 
             DeserializationUtils.deserializeIntoTree(contentsOfExternalFile, ref, parseOptions, (SwaggerParseResult) any);
             times = 1;
-            result = new ObjectMapper().readTree("{\"type\":  \"string\"}");
+            result = new JsonMapper().readTree("{\"type\":  \"string\"}");
 
         }};
         ResolverCache cache = new ResolverCache(openAPI, auths, "http://my.company.com/path/parent.json", new HashSet<>(), parseOptions);
@@ -87,7 +88,7 @@ public class ResolverCacheTest {
     }
 
     @Test
-    public void testLoadExternalRef_NoDefinitionPath() throws JsonProcessingException {
+    public void testLoadExternalRef_NoDefinitionPath() throws JacksonException {
 
         final RefFormat format = RefFormat.URL;
         final String ref = "http://my.company.com/path/to/file.json";
@@ -104,7 +105,7 @@ public class ResolverCacheTest {
 
             DeserializationUtils.deserializeIntoTree(contentsOfExternalFile, ref, parseOptions, (SwaggerParseResult) any);
             times = 1;
-            result = new ObjectMapper().readTree("{\"type\":  \"string\"}");
+            result = new JsonMapper().readTree("{\"type\":  \"string\"}");
         }};
 
         ResolverCache cache = new ResolverCache(openAPI, auths, "http://my.company.com/path/parent.json", new HashSet<>(), parseOptions);

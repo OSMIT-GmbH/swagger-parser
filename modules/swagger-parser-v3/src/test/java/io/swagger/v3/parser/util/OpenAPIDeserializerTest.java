@@ -1,9 +1,9 @@
 package io.swagger.v3.parser.util;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.dataformat.yaml.YAMLMapper;
 import io.swagger.v3.core.util.Json;
 import io.swagger.v3.core.util.Yaml;
 import io.swagger.v3.oas.models.Components;
@@ -3330,7 +3330,7 @@ public class OpenAPIDeserializerTest {
 
     @Test
     public void readMissingServerObject() throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
         final JsonNode rootNode = mapper.readTree(Files.readAllBytes(java.nio.file.Paths.get(getClass().getResource("/oas.yaml").toURI())));
 
         final OpenAPIDeserializer deserializer = new OpenAPIDeserializer();
@@ -3347,7 +3347,7 @@ public class OpenAPIDeserializerTest {
 
     @Test
     public void readEmptySecurityRequirement() throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
         final JsonNode rootNode = mapper.readTree(Files.readAllBytes(java.nio.file.Paths.get(getClass().getResource("/oas.yaml").toURI())));
 
         final OpenAPIDeserializer deserializer = new OpenAPIDeserializer();
@@ -3366,7 +3366,7 @@ public class OpenAPIDeserializerTest {
 
     @Test
     public void readEmptyServerObject() throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
         final JsonNode rootNode = mapper.readTree(Files.readAllBytes(java.nio.file.Paths.get(getClass().getResource("/oas2.yaml.template").toURI())));
 
         final OpenAPIDeserializer deserializer = new OpenAPIDeserializer();
@@ -3919,7 +3919,7 @@ public class OpenAPIDeserializerTest {
 
     @Test
     public void readOAS(/*JsonNode rootNode*/) throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
         final JsonNode rootNode = mapper.readTree(Files.readAllBytes(java.nio.file.Paths.get(getClass().getResource("/oas4.yaml").toURI())));
         final OpenAPIDeserializer deserializer = new OpenAPIDeserializer();
         final SwaggerParseResult result = deserializer.deserialize(rootNode);
@@ -3988,7 +3988,7 @@ public class OpenAPIDeserializerTest {
 
     @DataProvider(name="data")
     private Object[][] getRootNode() throws Exception {
-        final ObjectMapper mapper = new ObjectMapper(new YAMLFactory());
+        final ObjectMapper mapper = new YAMLMapper();
         final JsonNode rootNode = mapper.readTree(Files.readAllBytes(java.nio.file.Paths.get(getClass().getResource("/oas3.yaml.template").toURI())));
         return new Object[][]{new Object[]{rootNode}};
     }
