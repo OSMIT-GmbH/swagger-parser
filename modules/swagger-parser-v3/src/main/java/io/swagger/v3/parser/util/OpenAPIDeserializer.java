@@ -58,7 +58,7 @@ import io.swagger.v3.parser.core.models.SwaggerParseResult;
 import io.swagger.v3.core.util.Json;
 
 import io.swagger.v3.parser.extensions.JsonSchemaParserExtension;
-import org.apache.commons.lang3.StringUtils;
+import io.swagger.v3.core.util.StringUtils;
 import tools.jackson.databind.node.StringNode;
 
 import static io.swagger.v3.core.util.RefUtils.extractSimpleName;
@@ -2831,7 +2831,7 @@ public class OpenAPIDeserializer {
                  * need to evaluate json pointer instead to also allow validation of nested schemas
                  * e.g. #/components/schemas/foo/properties/bar
                  */
-                if(schema.get$ref().startsWith("#/components/schemas") && StringUtils.countMatches(schema.get$ref(), "/") == 3){
+                if (schema.get$ref() != null && schema.get$ref().startsWith("#/components/schemas") && (schema.get$ref().length() - schema.get$ref().replace("/", "").length() == 3)) {
                     String refName  = schema.get$ref().substring(schema.get$ref().lastIndexOf("/")+1);
                     localSchemaRefs.put(refName,location);
                 }

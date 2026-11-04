@@ -70,8 +70,8 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>com.github.WilliamAGH.swagger-core</groupId>
-            <artifactId>swagger-models-jakarta</artifactId>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-models</artifactId>
             <version>${swagger-core-version}</version>
         </dependency>
         <dependency>

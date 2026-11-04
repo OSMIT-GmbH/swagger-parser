@@ -13,13 +13,13 @@
     <description>swagger-parser-v3</description>
     <dependencies>
         <dependency>
-            <groupId>com.github.WilliamAGH.swagger-core</groupId>
-            <artifactId>swagger-models-jakarta</artifactId>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-models</artifactId>
             <version>${swagger-core-version}</version>
         </dependency>
         <dependency>
-            <groupId>com.github.WilliamAGH.swagger-core</groupId>
-            <artifactId>swagger-core-jakarta</artifactId>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-core</artifactId>
             <version>${swagger-core-version}</version>
         </dependency>
         <dependency>

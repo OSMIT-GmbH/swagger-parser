@@ -55,7 +55,7 @@ import io.swagger.v3.parser.core.models.ParseOptions;
 import io.swagger.v3.parser.core.models.SwaggerParseResult;
 import io.swagger.v3.parser.util.ResolverFully;
 import io.swagger.v3.parser.util.SchemaTypeUtil;
-import org.apache.commons.lang3.StringUtils;
+import io.swagger.v3.core.util.StringUtils;
 
 
 import java.math.BigDecimal;
@@ -446,7 +446,7 @@ public class SwaggerConverter implements SwaggerParserExtension {
             baseUrl = host + baseUrl;
         }
 
-        if (!StringUtils.startsWith(baseUrl, "/") && schemes != null && !schemes.isEmpty()) {
+        if ((baseUrl == null || !baseUrl.startsWith("/")) && schemes != null && !schemes.isEmpty()) {
             for (Scheme scheme : schemes) {
                 Server server = new Server();
                 server.setUrl(scheme.toValue() + "://" + baseUrl);
@@ -454,7 +454,7 @@ public class SwaggerConverter implements SwaggerParserExtension {
                 servers.add(server);
             }
         } else {
-            if (!StringUtils.startsWith(baseUrl, "/") && !"/".equals(baseUrl)) {
+            if (baseUrl == null || !baseUrl.startsWith("/")) {
                 baseUrl = "//" + baseUrl;
             }
             Server server = new Server();

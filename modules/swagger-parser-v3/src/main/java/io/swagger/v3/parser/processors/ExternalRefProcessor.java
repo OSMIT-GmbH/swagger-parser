@@ -36,7 +36,7 @@ import io.swagger.v3.parser.models.RefFormat;
 import io.swagger.v3.parser.models.RefType;
 
 import org.apache.commons.io.FilenameUtils;
-import org.apache.commons.lang3.StringUtils;
+import io.swagger.v3.core.util.StringUtils;
 import org.slf4j.LoggerFactory;
 
 import static io.swagger.v3.parser.util.RefUtils.computeDefinitionName;

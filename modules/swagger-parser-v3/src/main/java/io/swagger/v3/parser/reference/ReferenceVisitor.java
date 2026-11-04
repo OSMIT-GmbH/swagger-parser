@@ -17,7 +17,7 @@ import io.swagger.v3.parser.core.models.AuthorizationValue;
 import io.swagger.v3.parser.urlresolver.PermittedUrlsChecker;
 import io.swagger.v3.parser.util.DeserializationUtils;
 import io.swagger.v3.parser.util.RemoteUrl;
-import org.apache.commons.lang3.StringUtils;
+import io.swagger.v3.core.util.StringUtils;
 import org.slf4j.LoggerFactory;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
@@ -321,7 +321,7 @@ public class ReferenceVisitor extends AbstractVisitor {
     private Yaml getYaml() {
         Yaml yaml;
         String yamlCodePoints = System.getProperty("maxYamlCodePoints");
-        if (yamlCodePoints != null && !yamlCodePoints.isEmpty() && StringUtils.isNumeric(yamlCodePoints)) {
+        if (yamlCodePoints != null && !yamlCodePoints.isEmpty() && yamlCodePoints.chars().allMatch(Character::isDigit)) {
             loaderOptions.setCodePointLimit(Integer.parseInt(yamlCodePoints));
             yaml = new Yaml(loaderOptions);
         } else {

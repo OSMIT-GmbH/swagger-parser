@@ -1,7 +1,7 @@
 package io.swagger.v3.parser.reference;
 
 import tools.jackson.databind.JsonNode;
-import org.apache.commons.lang3.StringUtils;
+import io.swagger.v3.core.util.StringUtils;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URI;
